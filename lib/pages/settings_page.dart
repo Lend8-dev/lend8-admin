@@ -92,7 +92,13 @@ class SettingsPage extends StatelessWidget {
             width: 200,
             child: Text(key, style: Sentin8Text.labelSmall),
           ),
-          Expanded(child: SelectableText(value)),
+          // `Text` inside a `SelectionArea`: the value must be readable by
+          // the semantics tree (the e2e console journey asserts the bound
+          // tenant IS the provisioned one). `SelectableText` renders on the
+          // canvas without publishing its text to semantics, so the row
+          // showed a label with no value - for assistive tech and for the
+          // operator trying to prove which tenant the console is bound to.
+          Expanded(child: SelectionArea(child: Text(value))),
         ],
       ),
     );
