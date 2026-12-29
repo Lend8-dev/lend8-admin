@@ -1,0 +1,83 @@
+{
+  "vertical": "lend8",
+  "services": [],
+  "apps": [
+    {
+      "slug": "admin",
+      "web_dir": "build/web",
+      "listing": {
+        "app_name": "Lend8:Admin",
+        "app_slug": "lend8-admin",
+        "description": "Lend8 operator console: persons and licences, mortgage deals, lender criteria, offers, amendments and one-shot share links - all through the Sentin8 BFF proxy.",
+        "supports_dcr": true,
+        "visibility": "public",
+        "status": "published",
+        "auth_mode": "staff",
+        "allow_signup": false,
+        "oauth_defaults": {
+          "grant_types": [
+            "authorization_code",
+            "refresh_token"
+          ],
+          "response_types": [
+            "code"
+          ],
+          "token_endpoint_auth_method": "none",
+          "scopes": [
+            "openid",
+            "profile",
+            "email",
+            "offline_access",
+            "lend8:accounts:persons:read",
+            "lend8:accounts:persons:write",
+            "lend8:accounts:licences:read",
+            "lend8:accounts:licences:write",
+            "lend8:mortgages:mortgages:read",
+            "lend8:mortgages:mortgages:write",
+            "lend8:criteria:criteria:read",
+            "lend8:criteria:criteria:write",
+            "lend8:offers:offers:read",
+            "lend8:offers:offers:write",
+            "lend8:amendments:amendments:read",
+            "lend8:amendments:amendments:write",
+            "lend8:sharing:shares:read",
+            "lend8:sharing:shares:write"
+          ],
+          "consent_required": false
+        },
+        "roles": [
+          {
+            "name": "lend8-marketplace-administrator",
+            "description": "Marketplace administrator - monitors deals, criteria, offers and shares through the console.",
+            "scopes": [
+              "openid",
+              "profile",
+              "email",
+              "offline_access",
+              "lend8:accounts:persons:read",
+              "lend8:accounts:licences:read",
+              "lend8:mortgages:mortgages:read",
+              "lend8:criteria:criteria:read",
+              "lend8:offers:offers:read",
+              "lend8:amendments:amendments:read",
+              "lend8:sharing:shares:read"
+            ]
+          },
+          {
+            "name": "lend8-compliance-reviewer",
+            "description": "Compliance reviewer - reviews person licences and the registration records.",
+            "scopes": [
+              "openid",
+              "profile",
+              "email",
+              "offline_access",
+              "lend8:accounts:persons:read",
+              "lend8:accounts:licences:read",
+              "lend8:mortgages:mortgages:read"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
