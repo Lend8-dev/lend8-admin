@@ -256,6 +256,17 @@ class _Lend8Nav {
       ],
     ),
     _NavItem(
+      'Messaging',
+      Icons.forum,
+      '/lend8-messaging',
+      children: [
+        _NavItem('Overview', Icons.dashboard, '/lend8-messaging/overview'),
+        _NavItem('Messages', Icons.forum, '/lend8-messaging/messages'),
+        _NavItem('New message', Icons.add_comment, '/lend8-messaging/messages/new'),
+        _NavItem('Settings', Icons.settings, '/lend8-messaging/settings'),
+      ],
+    ),
+    _NavItem(
       'Sharing',
       Icons.share,
       '/lend8-sharing',

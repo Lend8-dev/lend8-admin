@@ -77,6 +77,8 @@ class Lend8SduiPage extends StatelessWidget {
         return services.amendments;
       case 'lend8-sharing':
         return services.sharing;
+      case 'lend8-messaging':
+        return services.messaging;
       default:
         return null;
     }
